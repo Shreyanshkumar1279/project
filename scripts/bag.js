@@ -10,6 +10,12 @@ function onLoad() {
 
 function displayBagSummary() {
   let bagSummaryElement = document.querySelector('.bag-summary');
+  if (bagItemObjects.length === 0) {
+    bagSummaryElement.innerHTML = `
+      <h2>Your bag is empty.</h2>
+    `;
+    return;
+  }
   let totalItem = bagItemObjects.length;
   let totalMRP = 0;
   let totalDiscount = 0;
